@@ -1,0 +1,83 @@
+schema_version: 1
+product:
+  id: orca-hand-pc
+  release: 0.1.0
+  target: Ubuntu 22.04+ / x86_64
+  scope: ORCA Hand V1 left hand with Feetech SCServo and local PC camera gesture following
+
+hardware_profile:
+  hand_model: ORCA Hand V1
+  handedness: left
+  motor_family: feetech_scservo
+  motor_count: 17
+  motor_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  serial_port: auto
+  baudrate: 1000000
+  camera_device: /dev/video0
+  camera_format: MJPG
+  camera_target: 1280x720@30
+
+software_layers:
+  official_orca:
+    path: orca_core/
+    upstream_metadata: product/orca_core-upstream-pyproject.toml
+    upstream: https://github.com/orcahand/orca_core
+    upstream_package_version: 0.4.0
+    license: MIT
+    status: ORCA-derived source included in this distribution
+  feetech_adapter:
+    paths:
+      - orca_core/hardware/feetech_client.py
+      - orca_core/hardware/motor_factory.py
+      - orca_core/hardware/motor_client.py
+      - orca_core/hardware_hand.py
+  application:
+    paths:
+      - pi_hand_service.py
+      - hand_vision/hand_pose.py
+      - calibrate_hand.sh
+      - lock_servos.sh
+      - gesture_follow.sh
+      - thumb_pose_capture.sh
+      - bootstrap.sh
+      - install.sh
+
+device_data:
+  hand_config: orca_core/models/v1/orcahand-left/config.yaml
+  hand_calibration: orca_core/models/v1/orcahand-left/calibration.yaml
+  vision_calibration: vision_calibration.yaml
+  custom_thumb_closed_pose: thumb_closed_pose.yaml
+
+runtime:
+  python: 3.10+
+  architecture: x86_64
+  environment_path: ~/orca_hand_pc/venv/
+  environment_mode: Isolated Python virtual environment with PyPI wheels
+  pinned_runtime_requirements: product/environment/requirements-runtime.txt
+  system_packages: product/system-packages.txt
+  installer: install.sh
+  bootstrap: bootstrap.sh
+  verified_modules:
+    numpy: 1.26.4
+    PyYAML: 6.0.2
+    pyserial: 3.5
+    opencv-python-headless: 4.10.0.84
+    mediapipe: 0.10.21
+
+runtime_parameters:
+  preview_port: 8090
+  thumb_capture_port: 8091
+  send_hz: 20
+  smoothing: 0.35
+  max_step_deg: 6
+  handedness: Left
+
+delivery_rules:
+  exclude:
+    - '*.bak*'
+    - '**/__pycache__/**'
+    - '*.log'
+    - 'run/*.pid'
+    - 'run/*.lock'
+    - 'vision_diagnostics.jsonl'
+  retain_license: ORCA MIT license and upstream URL must remain with redistributed ORCA source.
