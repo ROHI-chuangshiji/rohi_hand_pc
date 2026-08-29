@@ -1,6 +1,6 @@
 schema_version: 1
 product:
-  id: orca-hand-pc
+  id: rohi_hand_pc
   release: 0.1.0
   target: Ubuntu 22.04+ / x86_64
   scope: ORCA Hand V1 left hand with Feetech SCServo and local PC camera gesture following
