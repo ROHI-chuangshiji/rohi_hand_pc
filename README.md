@@ -15,7 +15,7 @@ Ubuntu 电脑端独立运行包，适用于 **ORCA Hand V1 左手 + Feetech SCSe
 在 Ubuntu 终端执行：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AcernisWY/orca-hand-pc/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/main/bootstrap.sh | bash
 ```
 
 安装器会下载本仓库到 `~/orca_hand_control/`，创建 `~/orca_hand_pc/venv/`，安装 Ubuntu
@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/AcernisWY/orca-hand-pc/main/bootstr
 也可以手动安装：
 
 ```bash
-git clone https://github.com/AcernisWY/orca-hand-pc.git ~/orca_hand_control
+git clone https://github.com/ROHI-chuangshiji/rohi_hand_pc.git ~/orca_hand_control
 cd ~/orca_hand_control
 ./install.sh
 ```

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-REPO_URL="${ORCA_REPO_URL:-https://github.com/AcernisWY/orca-hand-pc.git}"
+REPO_URL="${ORCA_REPO_URL:-https://github.com/ROHI-chuangshiji/rohi_hand_pc.git}"
 REF="${ORCA_REF:-main}"
 TARGET_DIR="${ORCA_SOURCE_DIR:-$HOME/orca_hand_control}"
 

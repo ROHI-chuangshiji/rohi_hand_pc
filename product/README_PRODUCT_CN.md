@@ -16,7 +16,7 @@ Feetech USB 串口都直接连接电脑，树莓派不参与运行。
 ## 一键安装
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AcernisWY/orca-hand-pc/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/main/bootstrap.sh | bash
 ```
 
 安装后如提示加入 `dialout`，重启 Ubuntu。日常命令：
