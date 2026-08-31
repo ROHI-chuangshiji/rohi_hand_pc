@@ -31,6 +31,44 @@ cd ~/orca_hand_control
 跟随页面为 `http://127.0.0.1:8090/`，拇指姿态记录页面为
 `http://127.0.0.1:8091/`。
 
+## 摄像头说明
+
+默认摄像头配置为 `MJPG 320x240@30`，这是当前跟手性更好的模式。启动脚本会先验证
+实际视频帧；如果当前摄像头或虚拟机的 MJPG 不稳定，可在配置中切换到 YUYV。低分辨率
+配置用于降低虚拟机 USB 直通出现花屏、彩色条纹和卡帧的概率。
+
+VirtualBox 必须使用 `USB 3.0 (xHCI)`，并在 `设备 > USB` 中重新勾选摄像头和 Feetech
+串口。Ubuntu 中应能看到：
+
+```bash
+ls -l /dev/video*
+v4l2-ctl --list-devices
+ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+```
+
+常见摄像头问题检查（使用与正式服务相同的 OpenCV 取帧流程）：
+
+```bash
+cd ~/orca_hand_control
+source ./orca_env.sh
+"$ORCA_PYTHON" camera_check.py \
+  --camera "$ORCA_CAMERA" \
+  --width "$ORCA_CAMERA_WIDTH" \
+  --height "$ORCA_CAMERA_HEIGHT" \
+  --fps "$ORCA_CAMERA_FPS" \
+  --pixel-format "$ORCA_CAMERA_PIXEL_FORMAT"
+```
+
+必须显示 `Camera OK`。如果网页出现花屏或条纹，先停止跟随，重新拔插摄像头并重新执行
+上述检查。若 VirtualBox 仍无法稳定解码，应改用实体 Ubuntu 电脑，或更换 USB 端口、
+数据线和摄像头。不要在摄像头检查失败时启动舵机跟随。
+
+可在 `orca-hand.env` 中调整 `ORCA_CAMERA`、`ORCA_CAMERA_WIDTH`、
+`ORCA_CAMERA_HEIGHT`、`ORCA_CAMERA_FPS` 和 `ORCA_CAMERA_PIXEL_FORMAT`。默认格式是
+`MJPG`；如果 MJPG 花屏、条纹或无帧，将 `ORCA_CAMERA_PIXEL_FORMAT` 改为 `YUYV`，
+然后重新启动服务。YUYV 传输更保守，但在部分虚拟机中帧率会降低；恢复默认配置时改回
+`MJPG`。
+
 ## 设备要求
 
 - Ubuntu 22.04/24.04、x86_64

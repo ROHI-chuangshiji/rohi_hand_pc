@@ -14,8 +14,8 @@ hardware_profile:
   serial_port: auto
   baudrate: 1000000
   camera_device: /dev/video0
-  camera_format: MJPG
-  camera_target: 1280x720@30
+  camera_format: MJPG (YUYV manual fallback)
+  camera_target: 320x240@30
 
 software_layers:
   official_orca:
@@ -34,6 +34,7 @@ software_layers:
   application:
     paths:
       - pi_hand_service.py
+      - camera_check.py
       - hand_vision/hand_pose.py
       - calibrate_hand.sh
       - lock_servos.sh
@@ -41,6 +42,7 @@ software_layers:
       - thumb_pose_capture.sh
       - bootstrap.sh
       - install.sh
+      - product/CAMERA_TROUBLESHOOTING_CN.md
 
 device_data:
   hand_config: orca_core/models/v1/orcahand-left/config.yaml
@@ -67,9 +69,9 @@ runtime:
 runtime_parameters:
   preview_port: 8090
   thumb_capture_port: 8091
-  send_hz: 20
-  smoothing: 0.35
-  max_step_deg: 6
+  send_hz: 30
+  smoothing: 0.65
+  max_step_deg: 12
   handedness: Left
 
 delivery_rules:

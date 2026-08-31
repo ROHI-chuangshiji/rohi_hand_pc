@@ -30,10 +30,11 @@ cd ~/orca_hand_control
 ./install.sh
 ```
 
-## VirtualBox 硬件连接
+## 摄像头与 VirtualBox 硬件连接
 
-在虚拟机窗口菜单选择 `设备 > USB`，勾选 Feetech USB 串口适配器。USB 摄像头也应勾选
-对应设备；使用 VirtualBox 摄像头功能时，确认 Ubuntu 中出现视频设备。
+直接运行 Ubuntu 时，把摄像头接到电脑并确认用户有视频设备权限。使用 VirtualBox 时，
+先在虚拟机设置中选择 `USB 3.0 (xHCI)`，再在虚拟机窗口菜单选择 `设备 > USB`，勾选
+Feetech USB 串口适配器和摄像头。不要同时让宿主机摄像头软件占用该 USB 摄像头。
 
 进入 Ubuntu 后检查：
 
@@ -42,6 +43,57 @@ ls -l /dev/video*
 v4l2-ctl --list-devices
 ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
 ```
+
+产品默认使用 `MJPG 320x240@30`，这是当前跟手性更好的模式。启动脚本会先实际取帧
+检查摄像头；如果当前摄像头或虚拟机的 MJPG 不稳定，可在配置中切换到 YUYV。
+
+查看摄像头支持的格式：
+
+```bash
+v4l2-ctl --list-formats-ext -d /dev/video0
+```
+
+如需调整设备或格式，编辑 `~/orca_hand_control/orca-hand.env`，例如：
+
+```bash
+ORCA_CAMERA=/dev/video0
+ORCA_CAMERA_WIDTH=320
+ORCA_CAMERA_HEIGHT=240
+ORCA_CAMERA_FPS=30
+ORCA_CAMERA_PIXEL_FORMAT=MJPG
+```
+
+### 花屏、条纹或画面卡住
+
+如果网页出现花屏、彩色条纹、画面撕裂或长期不更新：
+
+1. 停止跟随：`./gesture_follow.sh stop`
+2. 确认摄像头只被 Ubuntu/虚拟机使用，并重新拔插摄像头。
+3. VirtualBox 必须使用 `USB 3.0 (xHCI)`，重新从 `设备 > USB` 勾选摄像头。
+4. 在 Ubuntu 执行以下命令，必须显示 `Camera OK`。该检查使用与正式服务相同的
+   OpenCV 取帧流程：
+
+```bash
+cd ~/orca_hand_control
+source ./orca_env.sh
+"$ORCA_PYTHON" camera_check.py \
+  --camera "$ORCA_CAMERA" \
+  --width "$ORCA_CAMERA_WIDTH" \
+  --height "$ORCA_CAMERA_HEIGHT" \
+  --fps "$ORCA_CAMERA_FPS" \
+  --pixel-format "$ORCA_CAMERA_PIXEL_FORMAT"
+```
+
+如果检查超时或无法解码，不要启动跟随服务；先更换 USB 端口/线缆或改用实体 Ubuntu
+电脑测试。
+如果 MJPG 出现花屏、条纹或无帧，可在 `orca-hand.env` 中改为备用模式：
+
+```bash
+ORCA_CAMERA_PIXEL_FORMAT=YUYV
+```
+
+YUYV 会降低压缩传输引起的花屏概率，但在部分 VirtualBox 环境中实际帧率可能较低。
+修改后重新启动跟随服务；恢复默认 MJPG 时把该值改回 `MJPG`。
 
 默认摄像头为 `/dev/video0`。如果设备名称不同，编辑 `~/orca_hand_control/orca-hand.env`：
 
@@ -121,4 +173,6 @@ cd ~/orca_hand_control
 - 当前版本只支持 ORCA Hand V1 左手和 Feetech SCServo。
 - 当前安装器只支持 Ubuntu/Debian `x86_64`，不支持 Windows 原生运行。
 - VirtualBox 用户必须把摄像头和飞特串口直通给 Ubuntu 虚拟机。
+- VirtualBox 用户应使用 `USB 3.0 (xHCI)`；USB 2.0/EHCI 直通曾出现设备可见但无
+  视频帧，以及 MJPG 花屏的问题。
 - ORCA `orca_core` 源码按 MIT 许可证随仓库发布，详见 `product/LICENSE-ORCA-MIT.txt`。

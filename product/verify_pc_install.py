@@ -49,6 +49,7 @@ def main() -> int:
         (Path("calibrate_hand.py"), 1000),
         (Path("calibrate_hand.sh"), 500),
         (Path("pi_hand_service.py"), 1000),
+        (Path("camera_check.py"), 1000),
         (Path("hand_vision") / "hand_pose.py", 1000),
         (Path("hand_landmarker.task"), 1_000_000),
         (Path("gesture_follow.sh"), 100),

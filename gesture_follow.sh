@@ -90,8 +90,14 @@ start_follow() {
         return 1
     fi
 
+    orca_camera_preflight
+
     setsid -f "$PYTHON" "$ROOT/pi_hand_service.py" \
         --camera "$CAMERA" \
+        --width "$ORCA_CAMERA_WIDTH" \
+        --height "$ORCA_CAMERA_HEIGHT" \
+        --fps "$ORCA_CAMERA_FPS" \
+        --pixel-format "$ORCA_CAMERA_PIXEL_FORMAT" \
         --host 0.0.0.0 \
         --port 8090 \
         --enable-hand \
@@ -100,9 +106,9 @@ start_follow() {
         --vision-calibration "$VISION_CALIBRATION" \
         --diagnostic-log "$DIAGNOSTIC_LOG" \
         --thumb-closed-pose "$THUMB_POSE" \
-        --send-hz 20 \
-        --smoothing 0.35 \
-        --max-step-deg 6 \
+        --send-hz 30 \
+        --smoothing 0.65 \
+        --max-step-deg 12 \
         > "$FOLLOW_LOG" 2>&1 < /dev/null
 
     local pid=""
