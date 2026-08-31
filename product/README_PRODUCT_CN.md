@@ -16,8 +16,13 @@ Feetech USB 串口都直接连接电脑，树莓派不参与运行。
 ## 一键安装
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/v1.0.0/bootstrap.sh \
+  | ORCA_REPO_URL=https://github.com/ROHI-chuangshiji/rohi_hand_pc.git \
+    ORCA_REF=v1.0.0 bash
 ```
+
+正式版本为 **V1.0.0**，对应 Git Tag `v1.0.0`。客户安装只使用 Release/Tag；
+`main` 分支保留给开发和下一版本验证。
 
 安装后如提示加入 `dialout`，重启 Ubuntu。日常命令：
 

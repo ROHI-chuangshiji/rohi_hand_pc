@@ -49,9 +49,13 @@ ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
 确保 Ubuntu 可以访问互联网，在普通用户终端执行，不要使用 `sudo` 运行整条命令：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/main/bootstrap.sh \
-  | bash
+curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/v1.0.0/bootstrap.sh \
+  | ORCA_REPO_URL=https://github.com/ROHI-chuangshiji/rohi_hand_pc.git \
+    ORCA_REF=v1.0.0 bash
 ```
+
+该命令固定安装正式版本 **V1.0.0**。客户不要把地址中的 `v1.0.0` 改成 `main`；
+`main` 分支用于开发，后续正式更新会使用新的 Git Tag 和 Release。
 
 安装器会完成以下工作：
 
@@ -80,7 +84,8 @@ cd ~/orca_hand_control
 如果不能使用一键命令，也可以分步执行：
 
 ```bash
-git clone https://github.com/ROHI-chuangshiji/rohi_hand_pc.git ~/orca_hand_control
+git clone --depth 1 --branch v1.0.0 \
+  https://github.com/ROHI-chuangshiji/rohi_hand_pc.git ~/orca_hand_control
 cd ~/orca_hand_control
 ./install.sh
 ```

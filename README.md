@@ -15,7 +15,9 @@ Ubuntu 电脑端独立运行包，适用于 **ORCA Hand V1 左手 + Feetech SCSe
 在 Ubuntu 终端执行：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/v1.0.0/bootstrap.sh \
+  | ORCA_REPO_URL=https://github.com/ROHI-chuangshiji/rohi_hand_pc.git \
+    ORCA_REF=v1.0.0 bash
 ```
 
 安装器会下载本仓库到 `~/orca_hand_control/`，创建 `~/orca_hand_pc/venv/`，安装 Ubuntu
@@ -25,10 +27,18 @@ curl -fsSL https://raw.githubusercontent.com/ROHI-chuangshiji/rohi_hand_pc/main/
 也可以手动安装：
 
 ```bash
-git clone https://github.com/ROHI-chuangshiji/rohi_hand_pc.git ~/orca_hand_control
+git clone --depth 1 --branch v1.0.0 \
+  https://github.com/ROHI-chuangshiji/rohi_hand_pc.git ~/orca_hand_control
 cd ~/orca_hand_control
 ./install.sh
 ```
+
+## 版本规则
+
+- 当前正式版本为 **V1.0.0**，对应 Git Tag `v1.0.0`。
+- 客户安装必须使用 Release/Tag，不使用会持续变化的 `main` 分支。
+- `main` 只用于后续开发；新功能完成验证后，以新的版本号和 Git Tag 发布。
+- 已安装设备的现场校准文件和姿态文件应先备份，再按后续升级说明迁移。
 
 ## 摄像头与 VirtualBox 硬件连接
 
